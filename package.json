@@ -1,0 +1,42 @@
+{
+  "name": "madicash-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Windows desktop shell for the existing madiCash PHP application",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.madicash.app",
+    "productName": "madiCash",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "madiCash"
+    }
+  },
+  "allowScripts": {
+    "electron-winstaller": true,
+    "electron@45.5.0": true
+  }
+}
